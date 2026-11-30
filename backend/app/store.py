@@ -10,13 +10,23 @@ from app.seed import SEED_ROWS
 
 
 class Store:
+    # 随访交接用的业务辅助表，不属于 18 个资源模块。
+    SUPPORT_MODULES = {
+        "follow_up",
+        "care_handover",
+        "takeover_receipt",
+        "follow_up_interview",
+        "health_review",
+        "shift_assignment",
+    }
+
     def __init__(self) -> None:
         self._tables: dict[str, list[dict[str, Any]]] = {
             name: [dict(row) for row in rows] for name, rows in SEED_ROWS.items()
         }
 
     def module_names(self) -> list[str]:
-        return sorted(self._tables)
+        return sorted(name for name in self._tables if name not in self.SUPPORT_MODULES)
 
     def rows(self, module: str) -> list[dict[str, Any]]:
         return self._tables.setdefault(module, [])

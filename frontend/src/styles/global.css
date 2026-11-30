@@ -70,3 +70,18 @@ body { margin: 0; background: #f6f8fb; color: #1f2937; }
 .analysis-chart { display: flex; align-items: flex-end; gap: 8px; height: 160px; padding: 12px 0; }
 .analysis-bar { flex: 1; border-radius: 4px 4px 0 0; background: var(--brand); min-width: 24px; position: relative; transition: height 0.4s; }
 .analysis-bar span { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--muted); white-space: nowrap; }
+/* 随访交班台 */
+.handover-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.handover-panel, .review-panel { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+.review-panel { margin-top: 16px; }
+.handover-panel h3, .review-panel h3 { margin: 0 0 4px; font-size: 15px; }
+.panel-desc { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
+.stack-form { display: flex; flex-direction: column; gap: 10px; }
+.stack-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.stack-form input, .stack-form select, .stack-form textarea { border: 1px solid var(--border); border-radius: 6px; padding: 7px 9px; font-size: 13px; font-family: inherit; }
+.form-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.form-row label { flex: 1; min-width: 140px; }
+.inline-check { flex-direction: row; align-items: center; gap: 6px; }
+.shift-picker { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.shift-picker select { border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; font-size: 13px; }
+.notice-text { color: #15803d; font-size: 13px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 8px 10px; }

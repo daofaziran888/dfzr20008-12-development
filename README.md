@@ -77,3 +77,28 @@ npm run dev
 - 列表接口统一返回 `{ items, total, page, size }`，动作接口统一返回 `{ ok, message }`。
 - 状态流转只允许在 `app/services` 里改，路由层不做业务判断。
 
+## 心理关怀随访交班
+
+心理关怀评估的`跟进提示`会转成可交接的随访待办，由
+`backend/app/services/mental_care_flow.py` 承载，前端入口是`/mental-care/follow-up`
+（导航里的「随访交班台」）。辅助业务表`follow_up`、`care_handover`、
+`takeover_receipt`、`follow_up_interview`、`health_review`、`shift_assignment`
+不属于 18 个资源模块，`store.module_names()` 会把它们排除在概览之外。
+
+接口（均在 `/api/business` 下）：
+
+| 接口 | 说明 |
+| --- | --- |
+| `GET /mental-care/follow-ups` | 随访待办列表，`shift` 过滤后两班都能看到接手状态 |
+| `POST /mental-care/follow-ups` | 从心理关怀评估（含只有跟进提示的旧评估）生成随访 |
+| `POST /mental-care/handovers` | 办理关怀交接，随访由「在办」变为「接班中」，交班内容保留已收集访谈 |
+| `POST /mental-care/takeovers` | 随访接办回执；同一老人同一次随访只允许指定且有资格的一班接办 |
+| `POST /mental-care/interviews` | 访谈送档/更正，可同时交接；重交同一次访谈只更新不新增 |
+| `POST /mental-care/complete` | 完成随访，只有回执上的班次能领取下一步 |
+| `GET /mental-care/interviews/{id}/review` | 按接办回执重算某次访谈适用的健康档案复核 |
+| `GET /health-file/{id}/reviews` | 健康档案按接办回执汇总的随访复核 |
+
+班次资格在`shift_assignment`里维护：甲班、乙班有接办资格，丙班没有。
+尚未接办的访谈会标记`待补做`，仍留给有资格的一班；只有关联了接办回执的访谈
+才会在健康档案进入复核。
+
